@@ -3,7 +3,7 @@
 PROFILE = {
     "name": "Riyanshu Sharma",
     "role": "CSE (Data Science) Student",
-    "eyebrow": "Hello, I'm Your Name · CSE (Data Science) Student",
+    "eyebrow": "Hello, I'm Riyanshu Sharma · CSE (Data Science) Student",
     "headline_top": "Building useful",
     "headline_mid": "things with",
     "headline_accent": "AI & code.",
