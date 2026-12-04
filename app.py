@@ -10,7 +10,7 @@ import data
 app = Flask(__name__)
 DB_PATH = os.path.join(os.path.dirname(__file__), "messages.db")
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-
+portfolio = data.PROFILE
 
 # ---------- database (SQLite, built into Python) ----------
 def get_db():
