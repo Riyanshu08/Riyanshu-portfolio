@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.name }} | Developer &amp; AI Researcher</title>
+  <meta name="description" content="{{ p.intro }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a href="#home" class="logo">{{ p.name }}</a>
+  <nav class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="#contact" class="btn btn-dark">Get in touch</a>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="eyebrow">{{ p.eyebrow }}</p>
+    <h1>{{ p.headline_top }}<br>{{ p.headline_mid }}<br><em>{{ p.headline_accent }}</em></h1>
+    <p class="lead">{{ p.intro }}</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-dark">View projects</a>
+      <a href="#contact" class="btn btn-ghost">Contact me</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="window"><span></span></div>
+    <div class="nodes"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about band-beige" id="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <p class="eyebrow">About me</p>
+      <h2>{{ about.title }}</h2>
+    </div>
+    <div class="reveal about-copy">
+      <h3>{{ about.quote }}</h3>
+      {% for para in about.paragraphs %}<p>{{ para }}</p>{% endfor %}
+      <a href="#experience" class="link-accent">Read the full story ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats container">
+  <p class="eyebrow center">At a glance</p>
+  <div class="stats-grid">
+    {% for s in stats %}
+    <div class="stat reveal"><strong>{{ s.value }}</strong><span>{{ s.label }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects band-dark" id="projects">
+  <div class="container">
+    <div class="projects-top">
+      <div class="reveal">
+        <p class="eyebrow gold">Projects</p>
+        <h2>{{ pi.title }}</h2>
+        <p class="muted">{{ pi.text }}</p>
+        <a href="{{ p.github }}" target="_blank" rel="noopener" class="btn btn-light">{{ pi.button_text }} ↗</a>
+      </div>
+      <div class="art-circuit reveal" aria-hidden="true"></div>
+    </div>
+    <div class="cards three">
+      {% for pr in projects %}
+      <article class="card card-dark reveal">
+        <p class="tag gold">{{ pr.tag }}</p>
+        <h4>{{ pr.title }}</h4>
+        <p>{{ pr.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <a href="{{ p.github }}" target="_blank" rel="noopener" class="link-gold">See all repositories on GitHub ↗</a>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills container">
+  <p class="eyebrow">Skills</p>
+  <h2>What I work with.</h2>
+  <div class="cards two">
+    {% for s in skills %}
+    <div class="skill reveal">
+      <span class="num">{{ s.n }}</span>
+      <div><h4>{{ s.title }}</h4><p>{{ s['items'] | join(' · ') }}</p></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience band-beige" id="experience">
+  <div class="container narrow">
+    <p class="eyebrow center">Experience</p>
+    <h2 class="center">Where I've learned and led.</h2>
+    {% for e in experience %}
+    <article class="card card-light reveal">
+      <p class="tag">{{ e.date }}</p>
+      <h4>{{ e.title }}</h4>
+      <p class="org">{{ e.org }}</p>
+      <ul>{% for pt in e.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta band-dark">
+  <p class="eyebrow gold center">Let's work together</p>
+  <h2 class="center">Let's build something useful.</h2>
+  <p class="muted center">Open to internships, research opportunities and collaboration.</p>
+  <a href="#contact" class="btn btn-light">Get in touch →</a>
+  <div class="glow"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact container" id="contact">
+  <div class="contact-info reveal">
+    <p class="eyebrow">Contact</p>
+    <h2>Let's talk.</h2>
+    <p class="muted-dark">Open to internships, research opportunities and collaboration. Send a message or reach out directly.</p>
+    <ul class="contact-list">
+      <li>✉ <a href="mailto:{{ p.email }}">{{ p.email }}</a></li>
+      <li>☎ {{ p.phone }}</li>
+      <li>⌖ {{ p.location }}</li>
+    </ul>
+    <p class="socials">
+      <a href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a>
+      <a href="{{ p.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:{{ p.email }}">Email</a>
+    </p>
+  </div>
+
+  <form id="contact-form" class="form reveal" novalidate>
+    <label>Name<input type="text" name="name" required></label>
+    <label>Email<input type="email" name="email" required></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button type="submit" class="btn btn-dark wide">Send message</button>
+    <p id="form-status" role="status"></p>
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer band-dark">
+  <div class="container footer-grid">
+    <div><div class="logo light">{{ p.name }}</div><p class="muted small">{{ p.role }} building useful things with AI &amp; code.</p></div>
+    <div><h5>Explore</h5><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a></div>
+    <div><h5>Connect</h5><a href="#contact">Contact</a><a href="{{ p.github }}" target="_blank" rel="noopener">GitHub</a></div>
+    <div><h5>Get in touch</h5><p class="muted small">Open to internships, research and collaboration.</p><a href="mailto:{{ p.email }}" class="underline">{{ p.email }}</a></div>
+  </div>
+  <p class="copy">© {{ year }} {{ p.name }}. All rights reserved.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
